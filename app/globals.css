@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* CineEdit Pro Professional Dark Theme */
+  --background: #1f2937; /* Primary background color */
+  --foreground: #ffffff; /* Main text color */
+  --card: #374151; /* Card background for layers/timelines */
+  --card-foreground: #ffffff; /* Text color on cards */
+  --popover: #374151; /* Background for popovers */
+  --popover-foreground: #ffffff; /* Text color on popovers */
+  --primary: #8b5cf6; /* Call-to-action buttons */
+  --primary-foreground: #ffffff; /* Text color on primary buttons */
+  --secondary: #6b7280; /* Secondary elements */
+  --secondary-foreground: #ffffff; /* Text color on secondary elements */
+  --muted: #475569; /* Muted text */
+  --muted-foreground: #d1d5db; /* Text color for muted elements */
+  --accent: #8b5cf6; /* Accent color for highlights */
+  --accent-foreground: #ffffff; /* Text color on accent elements */
+  --destructive: #be123c; /* Color for delete actions */
+  --destructive-foreground: #ffffff; /* Text color for destructive actions */
+  --border: #6b7280; /* Border color for cards and inputs */
+  --input: #374151; /* Input field background */
+  --ring: #8b5cf6; /* Focus ring color */
+  --chart-1: #ec4899; /* Chart color 1 */
+  --chart-2: #f59e0b; /* Chart color 2 */
+  --chart-3: #4f46e5; /* Chart color 3 */
+  --chart-4: #3b82f6; /* Chart color 4 */
+  --chart-5: #10b981; /* Chart color 5 */
+  --radius: 0.5rem; /* Corner rounding */
+  --sidebar: #374151; /* Sidebar background */
+  --sidebar-foreground: #ffffff; /* Sidebar text color */
+  --sidebar-primary: #1f2937; /* Primary sidebar elements */
+  --sidebar-primary-foreground: #ffffff; /* Text color for primary sidebar elements */
+  --sidebar-accent: #8b5cf6; /* Sidebar accent color */
+  --sidebar-accent-foreground: #ffffff; /* Text color for sidebar accents */
+  --sidebar-border: #6b7280; /* Sidebar border color */
+  --sidebar-ring: #8b5cf6; /* Sidebar focus ring */
+}
+
+.dark {
+  /* Enhanced dark mode for professional video editing */
+  --background: #111827; /* Deeper background for better contrast */
+  --foreground: #f9fafb; /* Softer white for reduced eye strain */
+  --card: #1f2937; /* Darker cards for better layering */
+  --card-foreground: #f9fafb;
+  --popover: #1f2937;
+  --popover-foreground: #f9fafb;
+  --primary: #a855f7; /* Brighter purple for better visibility */
+  --primary-foreground: #ffffff;
+  --secondary: #4b5563;
+  --secondary-foreground: #f9fafb;
+  --muted: #374151;
+  --muted-foreground: #9ca3af;
+  --accent: #a855f7;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #4b5563;
+  --input: #1f2937;
+  --ring: #a855f7;
+  --chart-1: #f472b6;
+  --chart-2: #fbbf24;
+  --chart-3: #6366f1;
+  --chart-4: #60a5fa;
+  --chart-5: #34d399;
+  --sidebar: #1f2937;
+  --sidebar-foreground: #f9fafb;
+  --sidebar-primary: #111827;
+  --sidebar-primary-foreground: #f9fafb;
+  --sidebar-accent: #a855f7;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4b5563;
+  --sidebar-ring: #a855f7;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Custom scrollbars for professional look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Timeline specific styles */
+.timeline-track {
+  background: linear-gradient(90deg, var(--muted) 0%, var(--card) 100%);
+}
+
+.video-preview {
+  background: #000000;
+  border: 2px solid var(--border);
+}
